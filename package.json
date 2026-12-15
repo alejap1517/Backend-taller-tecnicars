@@ -1,0 +1,21 @@
+{
+  "name": "backend-taller-tecnicars",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alejap1517/Backend-taller-tecnicars.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/alejap1517/Backend-taller-tecnicars/issues"
+  },
+  "homepage": "https://github.com/alejap1517/Backend-taller-tecnicars#readme"
+}
