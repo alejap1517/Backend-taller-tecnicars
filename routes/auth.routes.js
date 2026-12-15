@@ -6,7 +6,7 @@ const validar = require("../middlewares/validar.middlewares")
 const { registrar, login } = require("../controllers/auth.controller")
 
 //Ruta para registrar un nuevo usuario en la base de datos.
-router.post("/registrar", validacionRegistro, validar, registrar)
+router.post("/register", validacionRegistro, validar, registrar)
 
 //Ruta para iniciar sesión.
 router.post("/login", validacionLogin, validar, login)

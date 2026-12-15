@@ -3,7 +3,7 @@ const User = require('../models/User');
 //Registrar informacion de un nuevo usuario en la base de datos.
 const registrar = async (peticion, respuesta) => {
     try {
-        const {nombre, email, password, celular, placaVehiculo} = req.body;
+        const {nombre, email, password, celular, placaVehiculo} = peticion.body;
 
         user = new User ({
             nombre,
@@ -27,7 +27,7 @@ const registrar = async (peticion, respuesta) => {
 
 const login = async (peticion, respuesta) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = peticion.body;
         
         //Aplicar busqueda en la base de datos para verificar si el usuario ya existe
         let user = await User.findOne({ email: email });
