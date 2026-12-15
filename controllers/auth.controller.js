@@ -5,7 +5,7 @@ const registrar = async (peticion, respuesta) => {
     try {
         const {nombre, email, password, celular, placaVehiculo} = req.body;
 
-        let user = new User ({
+        user = new User ({
             nombre,
             email,
             password,
@@ -28,7 +28,15 @@ const registrar = async (peticion, respuesta) => {
 const login = async (peticion, respuesta) => {
     try {
         const { email, password } =req.body;
+        
+        //Aplicar busqueda en la base de datos para verificar si el usuario ya existe
+        let user = await User.findOne({ email});
 
+        if (!user) {
+            return respuesta.status(404).json({
+                msg: `El usuario ${ email } no existe en la base de datos`
+            })
+        }
     } catch (error) {
         return respuesta.status(500).json({
             msg: `Error al iniciar sesión ${ error.message }`
