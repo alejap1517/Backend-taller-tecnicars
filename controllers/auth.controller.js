@@ -45,7 +45,7 @@ const login = async (peticion, respuesta) => {
 
         //Si coincide todo
         return respuesta.status(200).json({
-            msg: 'Inicio de sesión exitoso'
+            msg: 'Inicio de sesión exitoso. Bienvenido ' + user.nombre
         })
 
     } catch (error) {
