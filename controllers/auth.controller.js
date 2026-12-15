@@ -27,16 +27,27 @@ const registrar = async (peticion, respuesta) => {
 
 const login = async (peticion, respuesta) => {
     try {
-        const { email, password } =req.body;
+        const { email, password } = req.body;
         
         //Aplicar busqueda en la base de datos para verificar si el usuario ya existe
-        let user = await User.findOne({ email});
+        let user = await User.findOne({ email: email });
 
+        //Si el usuario no existe o si la contraseña no coincide
         if (!user) {
             return respuesta.status(404).json({
                 msg: `El usuario ${ email } no existe en la base de datos`
+            }) 
+        } else if (user.password !== password) {
+            return respuesta.status(401).json({
+                msg: 'La contraseña no es correcta'
             })
         }
+
+        //Si coincide todo
+        return respuesta.status(200).json({
+            msg: 'Inicio de sesión exitoso'
+        })
+
     } catch (error) {
         return respuesta.status(500).json({
             msg: `Error al iniciar sesión ${ error.message }`
