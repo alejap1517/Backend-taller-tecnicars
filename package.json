@@ -4,18 +4,26 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon index.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alejap1517/Backend-taller-tecnicars.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Alejandra Peña Mendoza",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
     "url": "https://github.com/alejap1517/Backend-taller-tecnicars/issues"
   },
-  "homepage": "https://github.com/alejap1517/Backend-taller-tecnicars#readme"
+  "homepage": "https://github.com/alejap1517/Backend-taller-tecnicars#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.5",
+    "nodemon": "^3.1.14"
+  }
 }
