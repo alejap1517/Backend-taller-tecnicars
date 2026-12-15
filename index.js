@@ -1,8 +1,15 @@
 const express = require('express');
 const cors = require('cors');
+const dotenv = require('dotenv');
+
+//Configuración de dotenv
+dotenv.config();
+
+// Conectar a la base de datos
+const dbConnection = require('./config/db');
 
 const app = express();
-const PUERTO = 3000;
+const PUERTO = process.env.PUERTO;
 
 //Configuración de express y cors OBLIGATORIA para recibir datos en formato JSON (levantar express)
 app.use(express.json());
