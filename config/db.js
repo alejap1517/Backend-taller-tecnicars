@@ -6,7 +6,7 @@ const MONGO_URI = process.env.MONGO_URI;
 const dbConnection = async () => {
     try { 
         await mongoose.connect(MONGO_URI)
-        Console.log('Conectado a la base de datos')
+        console.log('Conectado a la base de datos')
 
     } catch (error) {
         console.error('Error al conectarse a la base de datos', error.message)
