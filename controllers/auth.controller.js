@@ -25,6 +25,18 @@ const registrar = async (peticion, respuesta) => {
     }
 }
 
+const login = async (peticion, respuesta) => {
+    try {
+        const { email, password } =req.body;
+
+    } catch (error) {
+        return respuesta.status(500).json({
+            msg: `Error al iniciar sesión ${ error.message }`
+        })
+    }
+}
+
 module.exports = {
-    registrar
+    registrar,
+    login
 }
